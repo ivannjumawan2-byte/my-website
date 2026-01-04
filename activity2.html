@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Website</title>
+</head>
+<body>
+
+  <div class="profile">
+    <img src="ivannj.jpg" alt="HAHAHAHA">
+    <h1>Ivann Jumawan</h1>
+    <p>Tungtungtungtungtung sahur</p>
+    <button id="btn-aboutme">About Me</button>
+    <div id="info" class="hide">
+      <p>TUUUUNGTUUUUNGTUUUNGTUNGG SAHUR</p>
+    </div>
+  </div>
+
+  <script >document.addEventListener("DOMContentLoaded", function () {
+    const btnAboutMe = document.getElementById("btn-aboutme");
+    const divAboutme = document.getElementById("info");
+  
+    btnAboutMe.addEventListener("click", function () {
+      if (divAboutme.classList.contains("hide")) {
+        divAboutme.classList.remove("hide");
+        btnAboutMe.textContent = "Show Less";
+      } else {
+        divAboutme.classList.add("hide");
+        btnAboutMe.textContent = "About Me";
+      }
+    });
+  });</script>
+</body>
+</html>
+<style>body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: white;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+  }
+  
+  .profile {
+    width: 250px;
+    text-align: center;
+    background: whitesmoke;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease;
+  }
+  
+  .profile:hover {
+    transform: translateY(-10px);
+  }
+  
+  .profile img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  
+  .profile p {
+    margin-top: 15px;
+    color: rgb(5, 5, 15);
+    line-height: 1.4;
+  }
+  
+  #btn-aboutme {
+    margin-top: 15px;
+    padding: 10px 20px;
+    border: none;
+    background-color: chocolate;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+  }
+  
+  #btn-aboutme:hover {
+    background-color: darkorange;
+  }
+  
+  .hide {
+    display: none;
+  }
+  
+  #info {
+    margin-top: 15px;
+    color: rgb(0, 0, 0);
+    line-height: 1.4;
+  }</style>

@@ -1,0 +1,193 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f7fa;
+  margin: 0;
+  padding: 0;
+}
+
+header {
+  background: #042e58;
+  color: #fff;
+  padding: 20px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header h1 {
+  font-size: 1.8rem;
+  margin: 0;
+}
+
+.back-btn {
+  background: #fff;
+  color: #042e58;
+  padding: 10px 18px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+  background: #e6edf7;
+  transform: scale(1.05);
+}
+
+main {
+  max-width: 800px;
+  margin: 50px auto;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  padding: 30px 40px;
+}
+
+h2 {
+  color: #042e58;
+  border-bottom: 2px solid #e6edf7;
+  padding-bottom: 5px;
+  margin-bottom: 15px;
+}
+
+p {
+  line-height: 1.6;
+  font-size: 1rem;
+  color: #333;
+}
+
+.education,
+.career-summary {
+  margin-top: 30px;
+}
+
+/* ====== ID Section ====== */
+.show-id-btn {
+  background: #042e58;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  margin-top: 15px;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.show-id-btn:hover {
+  background: #063b74;
+  transform: scale(1.05);
+}
+
+.id-container {
+  display: none;
+  margin-top: 20px;
+  text-align: center;
+}
+
+.id-gallery {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 10px;
+}
+
+.id-gallery img {
+  width: 140px;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  transition: transform 0.3s ease;
+}
+
+.id-gallery img:hover {
+  transform: scale(1.05);
+}
+
+/* ===== Modal for ID ===== */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.9);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  width: 60%;
+  max-width: 500px;
+  border-radius: 10px;
+  animation: fadeIn 0.3s ease;
+}
+
+.close {
+  position: absolute;
+  top: 20px;
+  right: 35px;
+  color: white;
+  font-size: 40px;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.close:hover {
+  color: #ccc;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Cinematic mode for resume page */
+body.cinematic {
+  background: #000;
+  color: #fff;
+}
+
+body.cinematic header {
+  background-color: transparent !important;
+  color: #fff;
+}
+
+body.cinematic .back-btn {
+  background: transparent;
+  color: #fff;
+  border: 1px solid #fff;
+}
+
+body.cinematic .back-btn:hover {
+  background: #fff;
+  color: #000;
+}
+
+body.cinematic h1,
+body.cinematic h2,
+body.cinematic p,
+body.cinematic .show-id-btn {
+  color: #fff;
+}
+
+body.cinematic .show-id-btn {
+  background: #fff;
+  color: #000;
+}
+
+body.cinematic .show-id-btn:hover {
+  background: #e6edf7;
+}
+
+body.cinematic main {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+body.cinematic #particleCanvas {
+  display: block !important;
+}
+
+

@@ -1,0 +1,311 @@
+body {
+  background: linear-gradient(to bottom right, #f9fbff, #eef3ff);
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #f9fafb;
+  color: #111;
+}
+
+.hello-text {
+  color: #0e0a1a;
+  font-weight: bold;
+}
+
+.intro-text {
+  max-width: 700px;
+  margin: 20px 0;
+  text-align: left;
+  line-height: 1.6;
+  font-size: 1.05rem;
+  color: #222;
+}
+
+.name-text {
+  color: #042e58;
+  font-weight: bold;
+}
+
+header {
+  background: #042e58;
+  color: #fff;
+  padding: 15px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  min-height: 70px;
+}
+
+header h1 {
+  color: #fff;
+  font-size: 1.8rem;
+  margin: 0;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+}
+
+nav a {
+  color: #fff;
+  margin: 0 12px;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 8px 10px;
+  transition: 0.3s;
+}
+
+header nav a:hover,
+header nav a.active {
+  color: #ffd700;
+  border-bottom: 2px solid #ffd700;
+}
+
+section { padding: 20px; }
+h1, h2 { color: #042e58; }
+ul { margin-left: 20px; }
+
+button {
+  background: #0073e6;
+  color: #fff;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+button:hover {
+  background: #042e58;
+}
+
+footer {
+  background: #042e58;
+  color: #fff;
+  text-align: center;
+  padding: 10px;
+}
+
+/* === Home Section === */
+.home-section {
+  position: relative;
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* === Cinematic Mode Styles === */
+body.cinematic {
+  background: #000 !important;
+  color: #fff;
+}
+
+body.cinematic header {
+  background-color: transparent !important;
+  color: #fff;
+}
+
+body.cinematic header nav a {
+  color: #fff;
+}
+
+body.cinematic header nav a:hover,
+body.cinematic header nav a.active {
+  color: #ffd700;
+}
+
+body.cinematic footer {
+  background-color: transparent !important;
+  color: #fff;
+}
+
+body.cinematic .big-logo {
+  display: none;
+}
+
+body.cinematic .hello-text,
+body.cinematic .intro-text,
+body.cinematic h2,
+body.cinematic p {
+  color: #fff;
+}
+
+body.cinematic #particleCanvas {
+  display: block !important;
+}
+
+/* === Cinematic Mode Buttons === */
+body.cinematic button {
+  background: transparent;
+  color: #ffd700;
+  border: 2px solid #ffd700;
+  box-shadow: 0 0 10px #ffd70080;
+  transition: all 0.3s ease;
+}
+
+body.cinematic button:hover {
+  background: #ffd700;
+  color: #000;
+  box-shadow: 0 0 20px #ffd700cc;
+}
+
+/* === Name Gold Glow in Cinematic Mode === */
+body.cinematic .name {
+  color: #ffd700;
+  text-shadow: 0 0 12px #ffd70099, 0 0 24px #ffd70066;
+  animation: goldGlow 2.5s ease-in-out infinite;
+}
+
+@keyframes goldGlow {
+  0%, 100% {
+    text-shadow: 0 0 10px #ffd70080, 0 0 20px #ffd70040;
+  }
+  50% {
+    text-shadow: 0 0 18px #ffd700cc, 0 0 36px #ffd70088;
+  }
+}
+
+/* === Profile Picture === */
+#profilePic {
+  width: 250px;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #042e58; /* Blue by default */
+  cursor: pointer;
+  transition: border 0.3s ease, box-shadow 0.4s ease;
+  position: relative;
+  z-index: 5;
+  animation: fadeIn 1s ease forwards;
+}
+
+/* === Profile Picture Glow in Cinematic Mode === */
+body.cinematic #profilePic {
+  border: 3px solid #ffd700;
+  box-shadow: 0 0 10px #ffd70060, 0 0 20px #ffd70040;
+  animation: goldPulse 2.5s infinite ease-in-out;
+}
+
+@keyframes goldPulse {
+  0%, 100% {
+    box-shadow: 0 0 8px #ffd70060, 0 0 16px #ffd70030;
+  }
+  50% {
+    box-shadow: 0 0 14px #ffd700aa, 0 0 28px #ffd70070;
+  }
+}
+
+.big-logo {
+  position: absolute;
+  top: 10%;
+  right: 5%;
+  width: 450px;
+  opacity: 0.3;
+  z-index: 0;
+  animation: fadeIn 1s ease forwards;
+}
+
+.intro {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  max-width: 1000px;
+  gap: 40px;
+}
+
+.text-content {
+  flex: 1;
+  text-align: left;
+}
+
+.btn-group {
+  display: flex;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.error { color: red; font-size: 13px; }
+
+/* === Modal === */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+}
+
+.modal-content {
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  max-width: 400px;
+  width: 90%;
+  position: relative;
+}
+
+#closeModal {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  cursor: pointer;
+  font-size: 22px;
+  color: #333;
+}
+
+input, textarea {
+  width: 100%;
+  margin: 6px 0;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+/* === Animations === */
+@keyframes fadeIn {
+  0% { opacity: 0; transform: translateY(20px); }
+  30% { opacity: 1; transform: translateY(0); }
+}
+
+/* === Mobile Enhancements === */
+@media (max-width: 600px) {
+  header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  nav {
+    margin-top: 10px;
+  }
+
+  .big-logo {
+    width: 250px;
+    right: 0;
+    opacity: 0.5;
+  }
+
+  #profilePic {
+    width: 130px;
+    height: 130px;
+  }
+
+  .btn-group {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .intro-text {
+    font-size: 0.95rem;
+    padding: 0 15px;
+  }
+}

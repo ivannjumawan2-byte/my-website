@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Resume - Ivann Victor B. Jumawan</title>
+  <link rel="stylesheet" href="resume.css">
+</head>
+<body>
+  <canvas id="particleCanvas" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;"></canvas>
+  <header>
+    <h1>My Resume</h1>
+    <a href="index.html" class="back-btn">← Back to Home</a>
+  </header>
+
+  <main>
+    <section class="personal-info">
+      <h2>Personal Information</h2>
+      <p><strong>Full Name:</strong> Ivann Victor B. Jumawan</p>
+
+      <!-- ✅ Show ID Button -->
+      <button class="show-id-btn" onclick="toggleIDs()">Show ID</button>
+
+      <!-- ✅ Hidden ID Section -->
+      <div class="id-container" id="idContainer">
+        <h3>Select an ID to view:</h3>
+        <div class="id-gallery">
+          <img src="id1.jpg" alt="School ID" onclick="openID('id1.jpg')">
+          <img src="id2.jpg" alt="Pilot ID" onclick="openID('id2.jpg')">
+        </div>
+      </div>
+    </section>
+
+    <section class="career-summary">
+      <h2>Career Summary</h2>
+      <p>
+        I am a dedicated and motivated student at Davao del Sur State College, pursuing a career in the field of science and technology. 
+        As a DSSC student, I strive to expand my knowledge, develop practical skills, and participate in laboratory activities 
+        that strengthen my learning experience. My goal is to apply what I’ve learned to real-world situations and contribute to innovation 
+        and professional growth in my chosen field.
+      </p>
+    </section>
+
+    <section class="education">
+      <h2>Education</h2>
+      <p><strong>College:</strong> Davao del Sur State College</p>
+      <p><strong>Additional Studies:</strong> Student Pilot at Mactan Aviation Inc., Davao City</p>
+      <p><strong>High School:</strong> Saint Michael’s School of Padada</p>
+    </section>
+  </main>
+
+  <!-- ✅ Modal for full ID view -->
+  <div id="idModal" class="modal">
+    <span class="close" onclick="closeID()">&times;</span>
+    <img class="modal-content" id="modalID">
+  </div>
+
+  <script src="resume.js"></script>
+  <script src="script.js"></script>
+  <script>
+    // Apply cinematic mode on resume page
+    document.addEventListener('DOMContentLoaded', () => {
+      const isCinematic = localStorage.getItem('cinematic') === 'true';
+      if (isCinematic) {
+        document.body.classList.add('cinematic');
+      }
+    });
+  </script>
+</body>
+</html>

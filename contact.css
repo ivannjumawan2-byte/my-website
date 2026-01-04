@@ -1,0 +1,145 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f7fa;
+  margin: 0;
+  padding: 0;
+  color: #333;
+}
+
+body.deepspace a {
+  color: #fff;
+}
+
+body.deepspace a:hover {
+  text-decoration: underline;
+}
+
+header {
+  background: #042e58;
+  color: #fff;
+  padding: 20px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header h1 {
+  font-size: 1.8rem;
+  margin: 0;
+}
+
+.back-btn {
+  background: #fff;
+  color: #042e58;
+  padding: 10px 18px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+  background: #e6edf7;
+  transform: scale(1.05);
+}
+
+main {
+  max-width: 800px;
+  margin: 60px auto;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  padding: 40px;
+}
+
+h2 {
+  color: #042e58;
+  border-bottom: 2px solid #e6edf7;
+  padding-bottom: 5px;
+  margin-bottom: 20px;
+}
+
+.info-item {
+  margin-bottom: 20px;
+}
+
+.info-item h3 {
+  margin: 0;
+  color: #042e58;
+}
+
+.info-item p {
+  margin: 5px 0 0 0;
+  font-size: 1rem;
+}
+
+a {
+  color: #042e58;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Optional fade-in animation */
+.fade-in {
+  opacity: 0;
+  transform: translateY(10px);
+  animation: fadeIn 0.8s ease forwards;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Cinematic mode for contact page */
+body.cinematic {
+  background: #000;
+  color: #fff;
+}
+
+body.cinematic header {
+  background-color: transparent !important;
+  color: #fff;
+}
+
+body.cinematic .back-btn {
+  background: transparent;
+  color: #fff;
+  border: 1px solid #fff;
+}
+
+body.cinematic .back-btn:hover {
+  background: #fff;
+  color: #000;
+}
+
+body.cinematic h1,
+body.cinematic h2,
+body.cinematic h3,
+body.cinematic p {
+  color: #fff;
+}
+
+body.cinematic a {
+  color: #fff;
+}
+
+body.cinematic a:hover {
+  color: #ffd700;
+}
+
+body.cinematic main {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+body.cinematic #particleCanvas {
+  display: block !important;
+}
+
+

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Item List App</title>
+</head>
+<body>
+  <div class="container">
+    <h1>Item List Manager</h1>
+
+    <label for="itemInput">Enter Item:</label>
+    <input type="text" id="itemInput" placeholder="Type something...">
+    <div class="buttons">
+      <button id="addBtn">Add Item</button>
+      <button id="highlightBtn">Highlight All</button>
+      <button id="removeBtn">Remove All</button>
+    </div>
+
+    <ul id="itemList"></ul>
+  </div>
+
+  <script>const input = document.getElementById("itemInput");
+const addBtn = document.getElementById("addBtn");
+const highlightBtn = document.getElementById("highlightBtn");
+const removeBtn = document.getElementById("removeBtn");
+const itemList = document.getElementById("itemList");
+
+// Add Item
+addBtn.addEventListener("click", () => {
+  const value = input.value.trim();
+  if (value === "") {
+    alert("Please enter an item!");
+    return;
+  }
+
+  const li = document.createElement("li");
+  li.textContent = value;
+
+  // Toggle highlight on click
+  li.addEventListener("click", () => {
+    li.classList.toggle("highlight");
+  });
+
+  itemList.appendChild(li);
+  input.value = "";
+});
+
+// Highlight All
+highlightBtn.addEventListener("click", () => {
+  const items = itemList.querySelectorAll("li");
+  if (items.length === 0) {
+    alert("No items to highlight!");
+    return;
+  }
+  const allHighlighted = Array.from(items).every(item => item.classList.contains("highlight"));
+  if (allHighlighted) {
+    // Remove highlight from all and reset h1 color
+    items.forEach(item => item.classList.remove("highlight"));
+    document.querySelector('h1').style.color = '#042e58';
+  } else {
+    // Add highlight to all and change h1 color to white
+    items.forEach(item => item.classList.add("highlight"));
+    document.querySelector('h1').style.color = 'white';
+  }
+});
+
+// Remove All
+removeBtn.addEventListener("click", () => {
+  if (confirm("Are you sure you want to remove all items?")) {
+    itemList.innerHTML = "";
+  }
+});
+</script>
+</body>
+</html>
+<style>body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #042e58, #5ba4ff);
+  height: 100vh;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container {
+  background: #fff;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  width: 380px;
+}
+
+h1 {
+  color: #042e58;
+  margin-bottom: 25px;
+  font-size: 1.8rem;
+}
+
+label {
+  font-weight: bold;
+  color: #042e58;
+  font-size: 1.1rem;
+}
+
+input {
+  width: 90%;
+  padding: 12px;
+  margin: 12px 0;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  outline: none;
+  font-size: 1rem;
+  transition: border-color 0.3s;
+}
+
+input:focus {
+  border-color: #042e58;
+}
+
+.buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+button {
+  flex: 1;
+  margin: 0 5px;
+  background: #042e58;
+  color: white;
+  border: none;
+  padding: 12px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1rem;
+  transition: background 0.3s, transform 0.2s;
+}
+
+button:hover {
+  background: #063d7d;
+  transform: scale(1.05);
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 15px;
+}
+
+li {
+  background: #f5f7fa;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 6px;
+  font-size: 1.05rem;
+  transition: background 0.3s;
+}
+
+li.highlight {
+  background: #ffe082;
+  font-weight: bold;
+}
+</style>
